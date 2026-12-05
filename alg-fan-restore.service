@@ -1,0 +1,22 @@
+[Unit]
+Description=Restore saved ALG fan cooling mode
+After=systemd-modules-load.service
+StartLimitIntervalSec=120
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+ExecStartPre=/sbin/modprobe acer_al15g52
+ExecStart=/usr/local/lib/alg-fan-control/fan-helper restore
+RemainAfterExit=yes
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=30
+UMask=0022
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

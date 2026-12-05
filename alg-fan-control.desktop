@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=ALG Fan Control
+Comment=Live temperatures, fan speed and cooling controls for Acer AL15G-52
+Exec=/usr/local/bin/alg-fan-control
+Icon=/usr/local/lib/alg-fan-control/icon.svg
+Terminal=false
+Categories=System;
+StartupNotify=true
